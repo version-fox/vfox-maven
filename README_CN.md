@@ -2,7 +2,7 @@
 
 [中文](README_CN.md) | [English](README.md)
 
-vfox-maven 是 [vfox](https://vfox.lhan.me/) 的一个插件，用来安装 [Apache Maven](https://maven.apache.org/)：也就是 Apache 在 [dlcdn.apache.org](https://dlcdn.apache.org/maven/) 和 [archive.apache.org](https://archive.apache.org/dist/maven/) 上发布的 Maven 1、2、3 和 4 版本，包括旧版本。
+vfox-maven 是 [vfox](https://vfox.dev/) 的一个插件，用来安装 [Apache Maven](https://maven.apache.org/)：也就是 Apache 在 [dlcdn.apache.org](https://dlcdn.apache.org/maven/) 和 [archive.apache.org](https://archive.apache.org/dist/maven/) 上发布的 Maven 1、2、3 和 4 版本，包括旧版本。
 
 # 安装
 
