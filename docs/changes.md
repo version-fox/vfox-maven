@@ -4,6 +4,10 @@
 
 What changed in each release, as a user notices it. GitHub's release pages list the pull requests.
 
+## Unreleased
+
+- When no checksum is found for a Maven version, the error names the selected download URL, says the version may be unavailable, and suggests `vfox search maven`.
+
 ## 0.1.3 (2026-11-15)
 
 - The plugin installs Maven 1 to 4, including the releases that only archive.apache.org keeps. `vfox search maven` lists every release that dlcdn.apache.org or archive.apache.org has, each once, and `vfox install` takes each one from the source that lists it. Maven 2.0.11 installs from its zip, as its tar.gz does not unpack. See [versions.md](versions.md).
