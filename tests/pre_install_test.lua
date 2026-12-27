@@ -125,8 +125,19 @@ cases = cases + 1
 answers[CURRENT .. "maven-3/"] = { err = "dial tcp: i/o timeout" }
 fails("3.10.1", "dial tcp: i/o timeout")
 
--- A release that neither source has: it is not listed, and has no checksum at the archive.
-fails("4.0.0-alpha-99", "Maven 4.0.0-alpha-99 has no checksum file at " .. ARCHIVE)
+-- An unavailable release or partial version shows the archive it tried and where to find versions.
+local function unavailable(source, major, version)
+    local url = archive(source, major, version)
+    fails(version, "Could not find a checksum for Maven " .. version .. " at " .. url .. ".")
+    fails(version, "This version may not be available. Run `vfox search maven` to list releases.")
+end
+
+unavailable(ARCHIVE, "4", "4.0.0-alpha-99")
+answers[CURRENT .. "maven-3/"] = listing({ "3.10.1", "3.9.16" })
+unavailable(ARCHIVE, "3", "3")
+-- This release is listed by dlcdn but has no checksum. The diagnostic must
+-- identify the URL actually selected from that listing.
+unavailable(CURRENT, "3", "3.9.16")
 
 -- Maven 1 has a layout of its own, and its only checksum is a .md5 that writes the
 -- digest in byte pairs after the file name.

@@ -39,5 +39,8 @@ function PLUGIN:PreInstall(ctx)
             }
         end
     end
-    error("Maven " .. v .. " has no checksum file at " .. source)
+    error(
+        ("Could not find a checksum for Maven %s at %s. "):format(v, url)
+            .. "This version may not be available. Run `vfox search maven` to list releases."
+    )
 end
