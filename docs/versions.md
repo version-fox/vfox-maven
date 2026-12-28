@@ -2,12 +2,14 @@
 
 [中文](zh-CN/versions.md) | [English](versions.md)
 
-`vfox search maven` lists every Maven 1, 2, 3 and 4 release that Apache publishes. The stable releases come first, newest first, and the pre-releases follow, newest first. The list is read from two places:
+`vfox search maven` lists Maven 1 to 4 releases with a `maven-<major>/<version>/` directory. The stable releases come first, newest first, and the pre-releases follow, newest first. The list is read from two places:
 
 - [dlcdn.apache.org](https://dlcdn.apache.org/maven/), the mirror network that lists the current releases;
-- [archive.apache.org](https://archive.apache.org/dist/maven/), which keeps every release, the old ones too.
+- [archive.apache.org](https://archive.apache.org/dist/maven/), which also keeps older releases.
 
 A release that both have is listed once. Maven 4 pre-releases, such as `4.0.0-rc-7`, are listed as well.
+
+Some older releases are available only as files in the [binaries/](https://archive.apache.org/dist/maven/binaries/) directory at archive.apache.org. The plugin skips that directory, so `vfox search maven` omits those releases. For example, `vfox install maven@2.0.9` and `vfox install maven@3.0.3` fail because the plugin looks for checksums under the version directory.
 
 Versions are compared the way Maven's own releases come, not as text: `3.10.1` is newer than `3.9.16`, `4.0.0` is newer than `4.0.0-rc-7`, and `4.0.0-alpha-10` is newer than `4.0.0-alpha-2`.
 
@@ -38,6 +40,6 @@ Apache publishes a checksum file beside each archive: `.sha512` for most release
 
 ## Maven 1
 
-Maven 1 has one release, 1.1. Its archive is `maven-1/1.1/binaries/maven-1.1.tar.gz`, its only checksum is a `.md5` that writes the digest in byte pairs after the file name, and its command is `maven`.
+The plugin lists only 1.1 for Maven 1 because it is the only release with a directory under [maven-1/](https://archive.apache.org/dist/maven/maven-1/). Its archive is `maven-1/1.1/binaries/maven-1.1.tar.gz`, its only checksum is a `.md5` that writes the digest in byte pairs after the file name, and its command is `maven`.
 
 Maven 1.1 runs on JDK 8 only. Its launcher passes `-Djava.endorsed.dirs`, which JDK 9 and later refuse, and it needs the JDK rather than the JRE, because it reads `lib/tools.jar`. Point `JAVA_HOME` at a JDK 8 before you run it.
