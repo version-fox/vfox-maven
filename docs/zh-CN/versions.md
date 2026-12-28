@@ -34,6 +34,10 @@ vfox install maven@3.0.5
 vfox use --global maven@4
 ```
 
+插件将 `M2_HOME` 设为选中的 Maven 目录，并将其中的 `bin` 目录加入 `PATH`。Maven 2 和 Maven 3.0 到 3.3 根据 `M2_HOME` 决定启动哪个版本。
+
+即使进入项目目录前没有设置 `M2_HOME`，离开后[这个变量也可能继续指向项目使用的 Maven](https://github.com/version-fox/vfox/issues/1007)。在 vfox 之外运行旧版 Maven 前，请取消设置这个变量或恢复它原来的值。
+
 ## 校验和
 
 Apache 在每个压缩包旁边发布校验和文件：大多数版本是 `.sha512`，较旧的版本是 `.sha1` 或 `.md5`。插件读取所选源里存在的最强的那个文件，把其中的摘要交给 vfox。vfox 用它核对下载的内容，两者不一致时安装会停止。

@@ -22,10 +22,15 @@
 function PLUGIN:EnvKeys(ctx)
     --- this variable is same as ctx.sdkInfo['plugin-name'].path
     local mainPath = ctx.path
+    -- vfox caches these entries without checking whether the shell's M2_HOME changed.
     return {
         {
             key = "PATH",
             value = mainPath .. "/bin",
+        },
+        {
+            key = "M2_HOME",
+            value = mainPath,
         },
     }
 end

@@ -34,6 +34,10 @@ The archive comes from dlcdn.apache.org when that lists the release, and from ar
 vfox use --global maven@4
 ```
 
+The plugin sets `M2_HOME` to the selected Maven directory and puts its `bin` directory on `PATH`. Maven 2 and Maven 3.0 through 3.3 use `M2_HOME` to decide which release to start.
+
+After you leave a project, [vfox can leave `M2_HOME` pointing at the project's Maven](https://github.com/version-fox/vfox/issues/1007) even if the variable was unset before you entered. Before running an older Maven outside vfox, unset the variable or restore its previous value.
+
 ## Checksums
 
 Apache publishes a checksum file beside each archive: `.sha512` for most releases, and `.sha1` or `.md5` for the older ones. The plugin reads the strongest file that exists at the source it chose, and gives its digest to vfox. vfox checks the download against it, and the install stops if the two differ.

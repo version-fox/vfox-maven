@@ -192,10 +192,10 @@ function detect.version_of(home)
     return detect.version_from_names(names) or version_by_launcher(home)
 end
 
---- Whether a path is inside a `.vfox` directory: vfox's own installs, which must never be detected.
+--- Skip vfox's own installs, including the global link exported as M2_HOME by older setups.
 local function is_vfox_managed(path)
-    local p = (path or ""):lower()
-    return p:find("/.vfox/", 1, true) ~= nil or p:find("\\.vfox\\", 1, true) ~= nil
+    local p = (path or ""):lower():gsub("\\", "/")
+    return p:find("/.vfox/", 1, true) ~= nil or p:find("/.version-fox/", 1, true) ~= nil
 end
 
 --- The roots to look in: {path, note, depth}. A root of depth 0 is a Maven home itself. A

@@ -6,6 +6,7 @@ What changed in each release, as a user notices it. GitHub's release pages list 
 
 ## Unreleased
 
+- The plugin now sets `M2_HOME` to the selected Maven directory so Maven 2 and Maven 3.0 through 3.3 start the right release. See [Using a version](versions.md#using-a-version) ([#13](https://github.com/version-fox/vfox-maven/issues/13)).
 - When no checksum is found for a Maven version, the error names the selected download URL, says the version may be unavailable, and suggests `vfox search maven`.
 
 ## 0.1.3 (2026-11-15)

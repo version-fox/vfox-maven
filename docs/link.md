@@ -18,7 +18,7 @@ vfox lists what the plugin found and links what you pick. `vfox link --detect -y
 - SDKMAN, asdf and mise
 - On Windows, Scoop apps (`scoop\apps\maven`), Chocolatey packages (`C:\ProgramData\chocolatey\lib\maven`) and the directories in `Program Files`
 
-vfox's own installs are never found.
+Detection skips vfox's own installs under `.vfox` and `.version-fox`, even when `M2_HOME` points to the global link.
 
 ## Version names
 
