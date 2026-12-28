@@ -16,12 +16,13 @@ local test = require("vfox.test")
 
 -- Older mvn launchers start the Maven named by M2_HOME even when PATH selects another one.
 local plugin = test.load({ env = { M2_HOME = "/sdks/maven-3.9.9" } })
-local selected = "/sdks/maven-3.3.9"
-local values = {}
-for _, entry in ipairs(plugin:EnvKeys({ path = selected })) do
-    values[entry.key] = entry.value
+for _, selected in ipairs({ "/sdks/maven-3.3.9", "/sdks/maven-3.0.5" }) do
+    local values = {}
+    for _, entry in ipairs(plugin:EnvKeys({ path = selected })) do
+        values[entry.key] = entry.value
+    end
+    assert(values.M2_HOME == selected, "M2_HOME must follow the selected Maven")
+    assert(values.PATH == selected .. "/bin", values.PATH)
 end
-assert(values.M2_HOME == selected, "M2_HOME must follow the selected Maven")
-assert(values.PATH == selected .. "/bin", values.PATH)
 
-print("PASS: EnvKeys overrides an inherited M2_HOME with the selected Maven")
+print("PASS: EnvKeys overrides an inherited M2_HOME on each selection")

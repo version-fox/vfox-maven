@@ -6,7 +6,7 @@
 
 ## 未发布
 
-- 即使 `M2_HOME` 指向另一个版本，Maven 2 和 Maven 3.0 到 3.3 现在也会启动选中的版本。见[使用某个版本](versions.md#使用某个版本)（[#13](https://github.com/version-fox/vfox-maven/issues/13)）。
+- 插件现在将 `M2_HOME` 设为选中的 Maven 目录，让 Maven 2 和 Maven 3.0 到 3.3 启动正确的版本。见[使用某个版本](versions.md#使用某个版本)（[#13](https://github.com/version-fox/vfox-maven/issues/13)）。
 - 找不到 Maven 版本的校验和时，错误信息会列出选定的下载地址，说明该版本可能不可用，并建议运行 `vfox search maven`。
 
 ## 0.1.3（2026-11-15）

@@ -32,9 +32,9 @@ The archive comes from dlcdn.apache.org when that lists the release, and from ar
 vfox use --global maven@4
 ```
 
-Maven 2 and Maven 3.0 through 3.3 start the release that `M2_HOME` names. If that variable has a value, the plugin points it at the selected Maven. Otherwise it leaves the variable alone.
+The plugin sets `M2_HOME` to the selected Maven directory and puts its `bin` directory on `PATH`. Maven 2 and Maven 3.0 through 3.3 use `M2_HOME` to decide which release to start.
 
-After you leave a project, [vfox can leave `M2_HOME` pointing at the project](https://github.com/version-fox/vfox/issues/1007). Before running an older Maven outside vfox, unset the variable or restore its previous value.
+After you leave a project, [vfox can leave `M2_HOME` pointing at the project's Maven](https://github.com/version-fox/vfox/issues/1007) even if the variable was unset before you entered. Before running an older Maven outside vfox, unset the variable or restore its previous value.
 
 ## Checksums
 

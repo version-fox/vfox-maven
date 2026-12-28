@@ -22,16 +22,15 @@
 function PLUGIN:EnvKeys(ctx)
     --- this variable is same as ctx.sdkInfo['plugin-name'].path
     local mainPath = ctx.path
-    local keys = {
+    -- vfox caches these entries without checking whether the shell's M2_HOME changed.
+    return {
         {
             key = "PATH",
             value = mainPath .. "/bin",
         },
+        {
+            key = "M2_HOME",
+            value = mainPath,
+        },
     }
-    -- Maven 2 and 3.0 through 3.3 start the Maven named by M2_HOME. Override a stale
-    -- value, but leave it unset in a clean shell so it cannot outlive the selection.
-    if (os.getenv("M2_HOME") or "") ~= "" then
-        table.insert(keys, { key = "M2_HOME", value = mainPath })
-    end
-    return keys
 end

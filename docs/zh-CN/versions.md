@@ -32,9 +32,9 @@ vfox install maven@3.0.5
 vfox use --global maven@4
 ```
 
-Maven 2 和 Maven 3.0 到 3.3 会启动 `M2_HOME` 指向的版本。如果这个变量有值，插件就把它改为选中的 Maven 目录。变量为空或未设置时，插件会保留原样。
+插件将 `M2_HOME` 设为选中的 Maven 目录，并将其中的 `bin` 目录加入 `PATH`。Maven 2 和 Maven 3.0 到 3.3 根据 `M2_HOME` 决定启动哪个版本。
 
-离开项目目录后，[vfox 可能会让 `M2_HOME` 继续指向该项目](https://github.com/version-fox/vfox/issues/1007)。在 vfox 之外运行旧版 Maven 前，请取消设置这个变量或恢复它原来的值。
+即使进入项目目录前没有设置 `M2_HOME`，离开后[这个变量也可能继续指向项目使用的 Maven](https://github.com/version-fox/vfox/issues/1007)。在 vfox 之外运行旧版 Maven 前，请取消设置这个变量或恢复它原来的值。
 
 ## 校验和
 
