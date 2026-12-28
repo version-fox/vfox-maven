@@ -18,7 +18,11 @@ local test = require("vfox.test")
 local plugin = test.load({
     os = "darwin",
     arch = "arm64",
-    env = { HOME = "/Users/test" },
+    env = {
+        HOME = "/Users/test",
+        M2_HOME = "/Users/test/.version-fox/sdks/maven",
+        MAVEN_HOME = "/Users/test/.version-fox-backup/maven",
+    },
 })
 local detect = require("detect_maven")
 
@@ -73,6 +77,9 @@ local function entries(dir, names)
     dirs[norm(dir)] = names
 end
 
+-- Older vfox installs export the global link as M2_HOME. A similarly named directory is external.
+maven("/Users/test/.version-fox/sdks/maven", { "maven-core-3.3.9.jar" })
+maven("/Users/test/.version-fox-backup/maven", { "maven-core-3.0.5.jar" })
 -- Apple silicon: the keg of Homebrew's maven, whose home is its libexec.
 entries("/opt/homebrew/opt", { "maven", "openjdk" })
 maven("/opt/homebrew/opt/maven/libexec", { "maven-core-3.9.11.jar" })
@@ -103,6 +110,8 @@ assert(by_version["3.8.8"].path == "/usr/local/opt/maven/libexec", by_version["3
 assert(by_version["4.0.0-rc-7"].note == "installed by SDKMAN")
 assert(by_version["3.6.3"].path == "/opt/apache-maven-3.6.3")
 assert(by_version["3.6.3"].note == "in a system directory")
-assert(#found == 4, "four Maven homes, got " .. #found)
+assert(by_version["3.3.9"] == nil, "vfox's own global link is not detected")
+assert(by_version["3.0.5"].note == "pointed to by MAVEN_HOME")
+assert(#found == 5, "five Maven homes, got " .. #found)
 
 print("PASS: detect finds the Maven homes of macOS, Homebrew kegs included")

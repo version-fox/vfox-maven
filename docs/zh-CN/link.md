@@ -18,7 +18,7 @@ vfox 会列出插件找到的 Maven，选中哪个就链接哪个；`vfox link -
 - SDKMAN、asdf 和 mise
 - Windows 上，Scoop 的应用（`scoop\apps\maven`）、Chocolatey 的包（`C:\ProgramData\chocolatey\lib\maven`），以及 `Program Files` 里的目录
 
-vfox 自己装的版本永远不会被找到。
+即使 `M2_HOME` 指向全局链接，检测也会跳过 `.vfox` 和 `.version-fox` 下由 vfox 管理的版本。
 
 ## 版本的名字
 
