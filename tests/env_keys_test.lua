@@ -13,10 +13,10 @@
 -- limitations under the License.
 
 local test = require("vfox.test")
-local plugin = test.load()
+local plugin = test.load({ env = {} })
 
 local keys = plugin:EnvKeys({ path = "/sdks/maven-3.10.1" })
-assert(#keys == 1, "EnvKeys must set PATH and nothing else")
+assert(#keys == 1, "Leave M2_HOME unset when the shell does not set it")
 assert(keys[1].key == "PATH", keys[1].key)
 assert(keys[1].value == "/sdks/maven-3.10.1/bin", keys[1].value)
 
