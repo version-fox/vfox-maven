@@ -2,7 +2,9 @@
 
 [中文](README_CN.md) | [English](README.md)
 
-vfox-maven is a plugin for [vfox](https://vfox.dev/). It installs [Apache Maven](https://maven.apache.org/): the Maven 1, 2, 3 and 4 releases that Apache publishes on [dlcdn.apache.org](https://dlcdn.apache.org/maven/) and [archive.apache.org](https://archive.apache.org/dist/maven/), the old ones included.
+vfox-maven is a plugin for [vfox](https://vfox.dev/). It installs [Apache Maven](https://maven.apache.org/) 1 to 4 from [dlcdn.apache.org](https://dlcdn.apache.org/maven/) and [archive.apache.org](https://archive.apache.org/dist/maven/).
+
+`vfox search maven` lists releases with a `maven-<major>/<version>/` directory. It skips releases found only in the [flat archive](https://archive.apache.org/dist/maven/binaries/), such as 2.0.9 and 3.0.3. The plugin cannot install those releases.
 
 # Install
 

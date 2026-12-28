@@ -2,7 +2,9 @@
 
 [中文](README_CN.md) | [English](README.md)
 
-vfox-maven 是 [vfox](https://vfox.dev/) 的一个插件，用来安装 [Apache Maven](https://maven.apache.org/)：也就是 Apache 在 [dlcdn.apache.org](https://dlcdn.apache.org/maven/) 和 [archive.apache.org](https://archive.apache.org/dist/maven/) 上发布的 Maven 1、2、3 和 4 版本，包括旧版本。
+vfox-maven 是 [vfox](https://vfox.dev/) 的一个插件，用来从 [dlcdn.apache.org](https://dlcdn.apache.org/maven/) 和 [archive.apache.org](https://archive.apache.org/dist/maven/) 安装 [Apache Maven](https://maven.apache.org/) 1 到 4。
+
+`vfox search maven` 只列出有 `maven-<主版本号>/<版本号>/` 目录的版本。像 2.0.9 和 3.0.3 这样只存放在[旧版 binaries 目录](https://archive.apache.org/dist/maven/binaries/)里的版本，插件既不会列出，也无法安装。
 
 # 安装
 
