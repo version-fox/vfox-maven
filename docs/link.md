@@ -18,6 +18,8 @@ vfox lists what the plugin found and links what you pick. `vfox link --detect -y
 - SDKMAN, asdf and mise
 - On Windows, Scoop apps (`scoop\apps\maven`), Chocolatey packages (`C:\ProgramData\chocolatey\lib\maven`) and the directories in `Program Files`
 
+**Unreleased.** For mise, detection now finds a Maven home one directory below its version, such as `installs/maven/3.9.16/apache-maven-3.9.16`. It looks under `~/.local/share/mise` and, on Windows, also under `%LOCALAPPDATA%\mise`. Set `MISE_DATA_DIR` to search a different mise data directory instead.
+
 Detection skips vfox's own installs under `.vfox` and `.version-fox`, even when `M2_HOME` points to the global link.
 
 ## Version names

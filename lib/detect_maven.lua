@@ -200,7 +200,7 @@ end
 
 --- The roots to look in: {path, note, depth}. A root of depth 0 is a Maven home itself. A
 --- root of depth 1 holds Maven homes as its immediate children, and depth 2 holds them one
---- level further down, where Scoop and Chocolatey put their packages.
+--- level further down, where mise, Scoop and Chocolatey put their packages.
 function detect.candidate_roots()
     local roots = {}
     local function add(path, note, depth)
@@ -213,13 +213,25 @@ function detect.candidate_roots()
     add(os.getenv("M2_HOME"), "pointed to by M2_HOME", 0)
     add(os.getenv("MAVEN_HOME"), "pointed to by MAVEN_HOME", 0)
 
+    -- mise unpacks Maven under <version>/apache-maven-<version>. A two-level scan
+    -- also finds Maven homes directly under the installs directory.
+    local profile = is_windows() and os.getenv("USERPROFILE") or home
+    local mise = os.getenv("MISE_DATA_DIR")
+    if mise and mise ~= "" then
+        add(child(mise, "installs", "maven"), "installed by mise", 2)
+    else
+        local localappdata = is_windows() and os.getenv("LOCALAPPDATA")
+        if localappdata and localappdata ~= "" then
+            add(child(localappdata, "mise", "installs", "maven"), "installed by mise", 2)
+        end
+        add(child(profile, ".local", "share", "mise", "installs", "maven"), "installed by mise", 2)
+    end
+
     if is_windows() then
-        local userprofile = os.getenv("USERPROFILE") or home
         local programfiles = os.getenv("ProgramFiles") or "C:\\Program Files"
         local programdata = os.getenv("ProgramData") or "C:\\ProgramData"
-        add(child(userprofile, ".asdf", "installs", "maven"), "installed by asdf", 1)
-        add(child(userprofile, ".local", "share", "mise", "installs", "maven"), "installed by mise", 1)
-        add(child(userprofile, "scoop", "apps", "maven"), "installed by Scoop", 2)
+        add(child(profile, ".asdf", "installs", "maven"), "installed by asdf", 1)
+        add(child(profile, "scoop", "apps", "maven"), "installed by Scoop", 2)
         add(child(programdata, "chocolatey", "lib", "maven"), "installed by Chocolatey", 2)
         add(child(programfiles, "Apache"), "in a system directory", 1)
         add(programfiles, "in a system directory", 1)
@@ -228,7 +240,6 @@ function detect.candidate_roots()
 
     add(child(home, ".sdkman", "candidates", "maven"), "installed by SDKMAN", 1)
     add(child(home, ".asdf", "installs", "maven"), "installed by asdf", 1)
-    add(child(home, ".local", "share", "mise", "installs", "maven"), "installed by mise", 1)
 
     if RUNTIME and RUNTIME.osType == "darwin" then
         add("/opt/homebrew/opt", "installed by Homebrew", 1)

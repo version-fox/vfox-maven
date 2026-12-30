@@ -18,6 +18,8 @@ vfox 会列出插件找到的 Maven，选中哪个就链接哪个；`vfox link -
 - SDKMAN、asdf 和 mise
 - Windows 上，Scoop 的应用（`scoop\apps\maven`）、Chocolatey 的包（`C:\ProgramData\chocolatey\lib\maven`），以及 `Program Files` 里的目录
 
+**未发布。** 对于 mise 安装的 Maven，检测现在也会查找版本目录下一级的 Maven 目录，例如 `installs/maven/3.9.16/apache-maven-3.9.16`。默认在 `~/.local/share/mise` 下查找，Windows 上还会查找 `%LOCALAPPDATA%\mise`。如果设置了 `MISE_DATA_DIR`，则改用它指定的数据目录。
+
 即使 `M2_HOME` 指向全局链接，检测也会跳过 `.vfox` 和 `.version-fox` 下由 vfox 管理的版本。
 
 ## 版本的名字

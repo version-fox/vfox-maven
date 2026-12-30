@@ -20,6 +20,7 @@ local plugin = test.load({
     arch = "amd64",
     env = {
         HOME = "/home/test",
+        MISE_DATA_DIR = "",
         M2_HOME = "/home/test/tools/apache-maven-3.10.1",
         MAVEN_HOME = "/home/test/.vfox/sdks/maven",
     },
@@ -121,8 +122,14 @@ maven("/home/test/.sdkman/candidates/maven/3.0.5", { "maven-core-3.0.5.jar" })
 maven("/home/test/.sdkman/candidates/maven/current", { "maven-core-3.0.5.jar" })
 entries("/home/test/.asdf/installs/maven", { "2.2.1" })
 maven("/home/test/.asdf/installs/maven/2.2.1", { "maven-2.2.1-uber.jar" })
-entries("/home/test/.local/share/mise/installs/maven", { "2.0.11" })
-maven("/home/test/.local/share/mise/installs/maven/2.0.11", { "maven-2.0.11-uber.jar" })
+-- mise can hold both a direct home and a nested one, with aliases to its version directory.
+local mise = "/home/test/.local/share/mise/installs/maven"
+entries(mise, { "2.0.11", "3", "3.9", "latest", "3.9.16" })
+maven(mise .. "/2.0.11", { "maven-2.0.11-uber.jar" })
+for _, version in ipairs({ "3", "3.9", "latest", "3.9.16" }) do
+    entries(mise .. "/" .. version, { "apache-maven-3.9.16" })
+    maven(mise .. "/" .. version .. "/apache-maven-3.9.16", { "maven-core-3.9.16.jar" })
+end
 -- A Homebrew keg keeps its Maven in libexec.
 entries("/home/test/.linuxbrew/opt", { "maven" })
 maven("/home/test/.linuxbrew/opt/maven/libexec", { "maven-core-4.0.0-rc-7.jar" })
@@ -155,7 +162,10 @@ assert(by_version["4.0.0-rc-7"].path == "/home/test/.linuxbrew/opt/maven/libexec
 assert(by_version["4.0.0-rc-7"].note == "installed by Homebrew")
 assert(by_version["3.9.0"] == nil, "vfox's own install is not detected")
 assert(by_version["1.1"] == nil, "Maven 1 names no version, so it is not detected")
-assert(#found == 6, "six Maven homes, got " .. #found)
+assert(by_version["3.9.16"], "the Maven nested under the mise version directory is found")
+assert(by_version["3.9.16"].path == mise .. "/3.9.16/apache-maven-3.9.16")
+assert(by_version["3.9.16"].note == "installed by mise")
+assert(#found == 7, "seven Maven homes, got " .. #found)
 
 -- The hook returns what find_all finds, in the same order.
 local hooked = plugin:Detect({})
