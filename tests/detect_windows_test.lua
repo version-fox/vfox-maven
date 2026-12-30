@@ -21,6 +21,7 @@ local plugin = test.load({
     arch = "amd64",
     env = {
         USERPROFILE = "C:\\Users\\test",
+        LOCALAPPDATA = "D:\\Local Data",
         ProgramFiles = "C:\\Program Files",
         ProgramData = "C:\\ProgramData",
         M2_HOME = "C:\\tools\\apache-maven-3.10.1",
@@ -100,6 +101,12 @@ maven("C:\\ProgramData\\chocolatey\\lib\\maven\\tools\\apache-maven-3.8.8", { "m
 -- asdf and mise on Windows.
 entries("C:\\Users\\test\\.asdf\\installs\\maven", { "4.0.0-rc-7" })
 maven("C:\\Users\\test\\.asdf\\installs\\maven\\4.0.0-rc-7", { "maven-core-4.0.0-rc-7.jar" })
+local mise = "D:\\Local Data\\mise\\installs\\maven"
+entries(mise, { "3.8", "3.8.7" })
+for _, version in ipairs({ "3.8", "3.8.7" }) do
+    entries(mise .. "\\" .. version, { "apache-maven-3.8.7" })
+    maven(mise .. "\\" .. version .. "\\apache-maven-3.8.7", { "maven-core-3.8.7.jar" })
+end
 -- A manual install under Program Files.
 entries("C:\\Program Files", { "apache-maven-3.0.5", "apache-maven-3.6.3", "Java" })
 maven("C:\\Program Files\\apache-maven-3.6.3", { "maven-core-3.6.3.jar" })
@@ -125,6 +132,9 @@ assert(by_version["4.0.0-rc-7"].note == "installed by asdf")
 assert(by_version["3.6.3"].note == "in a system directory")
 assert(by_version["3.0.5"].path == "C:\\Program Files\\apache-maven-3.0.5", by_version["3.0.5"].path)
 assert(by_version["3.9.0"] == nil, "vfox's own install is not detected")
-assert(#found == 6, "six Maven homes, got " .. #found)
+assert(by_version["3.8.7"], "the Maven nested under the mise version directory is found")
+assert(by_version["3.8.7"].path == mise .. "\\3.8.7\\apache-maven-3.8.7")
+assert(by_version["3.8.7"].note == "installed by mise")
+assert(#found == 7, "seven Maven homes, got " .. #found)
 
 print("PASS: detect finds the Maven homes of Windows by their names, Scoop and Chocolatey included")

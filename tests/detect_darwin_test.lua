@@ -20,6 +20,7 @@ local plugin = test.load({
     arch = "arm64",
     env = {
         HOME = "/Users/test",
+        MISE_DATA_DIR = "/Users/test/mise data",
         M2_HOME = "/Users/test/.version-fox/sdks/maven",
         MAVEN_HOME = "/Users/test/.version-fox-backup/maven",
     },
@@ -87,6 +88,11 @@ entries("/opt/homebrew/opt/openjdk", {})
 -- Intel: Homebrew under /usr/local.
 entries("/usr/local/opt", { "maven" })
 maven("/usr/local/opt/maven/libexec", { "maven-core-3.8.8.jar" })
+-- mise with a custom data directory.
+local mise = "/Users/test/mise data/installs/maven"
+entries(mise, { "3.9.16" })
+entries(mise .. "/3.9.16", { "apache-maven-3.9.16" })
+maven(mise .. "/3.9.16/apache-maven-3.9.16", { "maven-core-3.9.16.jar" })
 -- SDKMAN.
 entries("/Users/test/.sdkman/candidates/maven", { "4.0.0-rc-7" })
 maven("/Users/test/.sdkman/candidates/maven/4.0.0-rc-7", { "maven-core-4.0.0-rc-7.jar" })
@@ -112,6 +118,9 @@ assert(by_version["3.6.3"].path == "/opt/apache-maven-3.6.3")
 assert(by_version["3.6.3"].note == "in a system directory")
 assert(by_version["3.3.9"] == nil, "vfox's own global link is not detected")
 assert(by_version["3.0.5"].note == "pointed to by MAVEN_HOME")
-assert(#found == 5, "five Maven homes, got " .. #found)
+assert(by_version["3.9.16"], "the Maven nested under the mise version directory is found")
+assert(by_version["3.9.16"].path == mise .. "/3.9.16/apache-maven-3.9.16")
+assert(by_version["3.9.16"].note == "installed by mise")
+assert(#found == 6, "six Maven homes, got " .. #found)
 
 print("PASS: detect finds the Maven homes of macOS, Homebrew kegs included")
